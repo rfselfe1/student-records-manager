@@ -3,6 +3,7 @@ package com.example.studentmanager.service;
 import com.example.studentmanager.exception.StudentNotFoundException;
 import com.example.studentmanager.model.Student;
 import com.example.studentmanager.repository.StudentRepository;
+import java.util.Comparator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -89,6 +90,22 @@ public class StudentService {
                     ||
                     student.getEmail().toLowerCase().contains(search)
             )
+            .toList();
+}
+
+public List<Student> getStudentsSortedById() {
+
+    return repository.findAll()
+            .stream()
+            .sorted(Comparator.comparingInt(Student::getId))
+            .toList();
+}
+
+public List<Student> getStudentsSortedByName() {
+
+    return repository.findAll()
+            .stream()
+            .sorted(Comparator.comparing(Student::getName))
             .toList();
 }
 

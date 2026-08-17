@@ -20,7 +20,6 @@ public class Main {
         while (true) {
 
             printMenu();
-
             String choice = scanner.nextLine().trim();
 
             try {
@@ -43,13 +42,19 @@ public class Main {
                         System.out.println("Goodbye!");
                         return;
                     }
+
                     case "7" -> searchStudents(scanner, service);
+
+                    case "8" ->
+                            service.getStudentsSortedById()
+                                   .forEach(System.out::println);
+
+                    case "9" ->
+                            service.getStudentsSortedByName()
+                                   .forEach(System.out::println);
 
                     default ->
                             System.out.println("Invalid menu option.");
-                                default ->
-            System.out.println("Invalid menu option.");
-}
                 }
 
             } catch (Exception ex) {
@@ -68,6 +73,8 @@ public class Main {
         System.out.println("5. Delete student");
         System.out.println("6. Exit");
         System.out.println("7. Search students");
+        System.out.println("8. Sort students by ID");
+        System.out.println("9. Sort students by name");
         System.out.print("Choose an option: ");
     }
 
@@ -127,6 +134,17 @@ public class Main {
         service.deleteStudent(id);
 
         System.out.println("Student deleted.");
+    }
+
+    private static void searchStudents(
+            Scanner scanner,
+            StudentService service) {
+
+        System.out.print("Search name or email: ");
+        String query = scanner.nextLine();
+
+        service.searchStudents(query)
+               .forEach(System.out::println);
     }
 
     private static int readInt(
