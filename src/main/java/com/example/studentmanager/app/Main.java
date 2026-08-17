@@ -43,9 +43,13 @@ public class Main {
                         System.out.println("Goodbye!");
                         return;
                     }
+                    case "7" -> searchStudents(scanner, service);
 
                     default ->
                             System.out.println("Invalid menu option.");
+                                default ->
+            System.out.println("Invalid menu option.");
+}
                 }
 
             } catch (Exception ex) {
@@ -63,6 +67,7 @@ public class Main {
         System.out.println("4. Update student");
         System.out.println("5. Delete student");
         System.out.println("6. Exit");
+        System.out.println("7. Search students");
         System.out.print("Choose an option: ");
     }
 

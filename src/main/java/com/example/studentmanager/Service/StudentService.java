@@ -78,6 +78,21 @@ public class StudentService {
         repository.saveAll(students);
     }
 
+    public List<Student> searchStudents(String query) {
+
+    String search = query.toLowerCase();
+
+    return repository.findAll()
+            .stream()
+            .filter(student ->
+                    student.getName().toLowerCase().contains(search)
+                    ||
+                    student.getEmail().toLowerCase().contains(search)
+            )
+            .toList();
+}
+
+
     private void validateStudent(Student student) {
 
         if (student.getId() <= 0) {
