@@ -53,6 +53,10 @@ public class Main {
                             service.getStudentsSortedByName()
                                    .forEach(System.out::println);
 
+                    case "10" -> addScore(scanner, service);
+
+                    case "11" -> exportStudents(service);
+
                     default ->
                             System.out.println("Invalid menu option.");
                 }
@@ -75,6 +79,8 @@ public class Main {
         System.out.println("7. Search students");
         System.out.println("8. Sort students by ID");
         System.out.println("9. Sort students by name");
+        System.out.println("10. Add score to student");
+        System.out.println("11. Export students to CSV");
         System.out.print("Choose an option: ");
     }
 
@@ -145,6 +151,37 @@ public class Main {
 
         service.searchStudents(query)
                .forEach(System.out::println);
+    }
+
+    private static void addScore(
+            Scanner scanner,
+            StudentService service) {
+
+        int id = readInt(scanner, "Student ID: ");
+        int score = readInt(scanner, "Score (0-100): ");
+
+        Student student = service.findById(id);
+
+        student.addScore(score);
+
+        service.updateStudent(student);
+
+        System.out.println(
+                "Score added. Average: "
+                        + student.getAverageScore()
+        );
+    }
+
+    private static void exportStudents(
+            StudentService service) {
+
+        service.exportToCsv(
+                Path.of("students.csv")
+        );
+
+        System.out.println(
+                "Students exported to students.csv"
+        );
     }
 
     private static int readInt(

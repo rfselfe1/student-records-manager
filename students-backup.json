@@ -1,0 +1,19 @@
+[ {
+  "id" : 5,
+  "name" : "Bill",
+  "email" : "Bill@test.com",
+  "scores" : [ ],
+  "averageScore" : 0.0
+}, {
+  "id" : 2,
+  "name" : "John",
+  "email" : "John@test.com",
+  "scores" : [ 75 ],
+  "averageScore" : 75.0
+}, {
+  "id" : 8,
+  "name" : "Phil",
+  "email" : "Phil@test.com",
+  "scores" : [ ],
+  "averageScore" : 0.0
+} ]

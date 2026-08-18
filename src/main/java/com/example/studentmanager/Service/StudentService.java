@@ -3,9 +3,12 @@ package com.example.studentmanager.service;
 import com.example.studentmanager.exception.StudentNotFoundException;
 import com.example.studentmanager.model.Student;
 import com.example.studentmanager.repository.StudentRepository;
-import java.util.Comparator;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class StudentService {
@@ -79,36 +82,66 @@ public class StudentService {
         repository.saveAll(students);
     }
 
+    // EXTENSION 1 - SEARCH
     public List<Student> searchStudents(String query) {
 
-    String search = query.toLowerCase();
+        String search = query.toLowerCase();
 
-    return repository.findAll()
-            .stream()
-            .filter(student ->
-                    student.getName().toLowerCase().contains(search)
-                    ||
-                    student.getEmail().toLowerCase().contains(search)
-            )
-            .toList();
-}
+        return repository.findAll()
+                .stream()
+                .filter(student ->
+                        student.getName().toLowerCase().contains(search)
+                        ||
+                        student.getEmail().toLowerCase().contains(search)
+                )
+                .toList();
+    }
 
-public List<Student> getStudentsSortedById() {
+    // EXTENSION 2 - SORT BY ID
+    public List<Student> getStudentsSortedById() {
 
-    return repository.findAll()
-            .stream()
-            .sorted(Comparator.comparingInt(Student::getId))
-            .toList();
-}
+        return repository.findAll()
+                .stream()
+                .sorted(Comparator.comparingInt(Student::getId))
+                .toList();
+    }
 
-public List<Student> getStudentsSortedByName() {
+    // EXTENSION 2 - SORT BY NAME
+    public List<Student> getStudentsSortedByName() {
 
-    return repository.findAll()
-            .stream()
-            .sorted(Comparator.comparing(Student::getName))
-            .toList();
-}
+        return repository.findAll()
+                .stream()
+                .sorted(Comparator.comparing(Student::getName))
+                .toList();
+    }
 
+    // EXTENSION 4 - CSV EXPORT
+    public void exportToCsv(Path path) {
+
+        List<Student> students = repository.findAll();
+
+        StringBuilder csv = new StringBuilder();
+
+        csv.append("id,name,email,averageScore\n");
+
+        for (Student student : students) {
+
+            csv.append(student.getId()).append(",")
+               .append(student.getName()).append(",")
+               .append(student.getEmail()).append(",")
+               .append(student.getAverageScore()).append("\n");
+        }
+
+        try {
+            Files.writeString(path, csv.toString());
+
+        } catch (IOException ex) {
+            throw new RuntimeException(
+                    "Could not export student data to CSV",
+                    ex
+            );
+        }
+    }
 
     private void validateStudent(Student student) {
 
@@ -120,6 +153,7 @@ public List<Student> getStudentsSortedByName() {
 
         if (student.getName() == null ||
                 student.getName().isBlank()) {
+
             throw new IllegalArgumentException(
                     "Student name cannot be empty."
             );
@@ -127,6 +161,7 @@ public List<Student> getStudentsSortedByName() {
 
         if (student.getEmail() == null ||
                 !student.getEmail().contains("@")) {
+
             throw new IllegalArgumentException(
                     "Student email is invalid."
             );
