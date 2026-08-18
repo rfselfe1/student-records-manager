@@ -10,10 +10,14 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class StudentService {
 
     private final StudentRepository repository;
+
+    private static final Logger logger =
+        Logger.getLogger(StudentService.class.getName());
 
     public StudentService(StudentRepository repository) {
         this.repository = repository;
@@ -42,6 +46,8 @@ public class StudentService {
 
         students.add(student);
         repository.saveAll(students);
+            
+        logger.info("Student added with ID: " + student.getId());
     }
 
     public void updateStudent(Student student) {
@@ -65,6 +71,8 @@ public class StudentService {
         }
 
         repository.saveAll(students);
+
+        logger.info("Student updated with ID: " + student.getId());
     }
 
     public void deleteStudent(int id) {
@@ -80,6 +88,8 @@ public class StudentService {
         }
 
         repository.saveAll(students);
+
+        logger.info("Student deleted with ID: " + id);
     }
 
     // EXTENSION 1 - SEARCH
@@ -134,6 +144,8 @@ public class StudentService {
 
         try {
             Files.writeString(path, csv.toString());
+
+            logger.info("Student records exported to CSV: " + path);
 
         } catch (IOException ex) {
             throw new RuntimeException(
