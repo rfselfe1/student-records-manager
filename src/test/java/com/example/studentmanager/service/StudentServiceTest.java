@@ -24,7 +24,12 @@ class StudentServiceTest {
     void addStudent_validStudent_isStored() {
 
         service.addStudent(
-                new Student(1, "Ada", "ada@example.com")
+                new Student(
+                        1,
+                        "Ada",
+                        "ada@example.com",
+                        "Java"
+                )
         );
 
         assertEquals(
@@ -37,7 +42,12 @@ class StudentServiceTest {
     void findById_existingStudent_returnsStudent() {
 
         service.addStudent(
-                new Student(1, "Ada", "ada@example.com")
+                new Student(
+                        1,
+                        "Ada",
+                        "ada@example.com",
+                        "Java"
+                )
         );
 
         Student student = service.findById(1);
@@ -58,14 +68,20 @@ class StudentServiceTest {
     void updateStudent_existingStudent_isUpdated() {
 
         service.addStudent(
-                new Student(1, "Ada", "ada@example.com")
+                new Student(
+                        1,
+                        "Ada",
+                        "ada@example.com",
+                        "Java"
+                )
         );
 
         service.updateStudent(
                 new Student(
                         1,
                         "Ada Lovelace",
-                        "ada.lovelace@example.com"
+                        "ada.lovelace@example.com",
+                        "Software Development"
                 )
         );
 
@@ -75,13 +91,23 @@ class StudentServiceTest {
                 "Ada Lovelace",
                 updated.getName()
         );
+
+        assertEquals(
+                "Software Development",
+                updated.getCourse()
+        );
     }
 
     @Test
     void deleteStudent_existingStudent_isRemoved() {
 
         service.addStudent(
-                new Student(1, "Ada", "ada@example.com")
+                new Student(
+                        1,
+                        "Ada",
+                        "ada@example.com",
+                        "Java"
+                )
         );
 
         service.deleteStudent(1);
@@ -95,7 +121,55 @@ class StudentServiceTest {
     void addStudent_invalidEmail_throwsException() {
 
         Student student =
-                new Student(1, "Ada", "invalid-email");
+                new Student(
+                        1,
+                        "Ada",
+                        "invalid-email",
+                        "Java"
+                );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> service.addStudent(student)
+        );
+    }
+
+    @Test
+    void addStudent_duplicateId_throwsException() {
+
+        service.addStudent(
+                new Student(
+                        1,
+                        "Ada",
+                        "ada@example.com",
+                        "Java"
+                )
+        );
+
+        Student duplicate =
+                new Student(
+                        1,
+                        "Alan",
+                        "alan@example.com",
+                        "SQL"
+                );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> service.addStudent(duplicate)
+        );
+    }
+
+    @Test
+    void addStudent_emptyCourse_throwsException() {
+
+        Student student =
+                new Student(
+                        1,
+                        "Ada",
+                        "ada@example.com",
+                        ""
+                );
 
         assertThrows(
                 IllegalArgumentException.class,

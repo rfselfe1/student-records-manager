@@ -18,14 +18,16 @@ public class StudentService {
     private final StudentRepository repository;
 
     private static final Logger logger =
-        Logger.getLogger(StudentService.class.getName());
+            Logger.getLogger(StudentService.class.getName());
+
+    private static final Pattern EMAIL_PATTERN =
+            Pattern.compile(
+                    "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+            );
 
     public StudentService(StudentRepository repository) {
         this.repository = repository;
     }
-
-    private static final Pattern EMAIL_PATTERN =
-        Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
 
     public List<Student> getAllStudents() {
         return repository.findAll();
@@ -33,12 +35,16 @@ public class StudentService {
 
     public Student findById(int id) {
         return repository.findById(id)
-                .orElseThrow(() -> new StudentNotFoundException(id));
+                .orElseThrow(
+                        () -> new StudentNotFoundException(id)
+                );
     }
 
     public void addStudent(Student student) {
+
         validateStudent(student);
 
+        // Prevent duplicate IDs
         if (repository.findById(student.getId()).isPresent()) {
             throw new IllegalArgumentException(
                     "A student with this ID already exists."
@@ -49,12 +55,16 @@ public class StudentService {
                 new ArrayList<>(repository.findAll());
 
         students.add(student);
+
         repository.saveAll(students);
-            
-        logger.info("Student added with ID: " + student.getId());
+
+        logger.info(
+                "Student added with ID: " + student.getId()
+        );
     }
 
     public void updateStudent(Student student) {
+
         validateStudent(student);
 
         List<Student> students =
@@ -63,7 +73,10 @@ public class StudentService {
         boolean updated = false;
 
         for (int i = 0; i < students.size(); i++) {
-            if (students.get(i).getId() == student.getId()) {
+
+            if (students.get(i).getId()
+                    == student.getId()) {
+
                 students.set(i, student);
                 updated = true;
                 break;
@@ -71,12 +84,17 @@ public class StudentService {
         }
 
         if (!updated) {
-            throw new StudentNotFoundException(student.getId());
+            throw new StudentNotFoundException(
+                    student.getId()
+            );
         }
 
         repository.saveAll(students);
 
-        logger.info("Student updated with ID: " + student.getId());
+        logger.info(
+                "Student updated with ID: "
+                        + student.getId()
+        );
     }
 
     public void deleteStudent(int id) {
@@ -85,7 +103,9 @@ public class StudentService {
                 new ArrayList<>(repository.findAll());
 
         boolean removed =
-                students.removeIf(student -> student.getId() == id);
+                students.removeIf(
+                        student -> student.getId() == id
+                );
 
         if (!removed) {
             throw new StudentNotFoundException(id);
@@ -93,7 +113,9 @@ public class StudentService {
 
         repository.saveAll(students);
 
-        logger.info("Student deleted with ID: " + id);
+        logger.info(
+                "Student deleted with ID: " + id
+        );
     }
 
     // EXTENSION 1 - SEARCH
@@ -104,9 +126,13 @@ public class StudentService {
         return repository.findAll()
                 .stream()
                 .filter(student ->
-                        student.getName().toLowerCase().contains(search)
+                        student.getName()
+                                .toLowerCase()
+                                .contains(search)
                         ||
-                        student.getEmail().toLowerCase().contains(search)
+                        student.getEmail()
+                                .toLowerCase()
+                                .contains(search)
                 )
                 .toList();
     }
@@ -116,7 +142,11 @@ public class StudentService {
 
         return repository.findAll()
                 .stream()
-                .sorted(Comparator.comparingInt(Student::getId))
+                .sorted(
+                        Comparator.comparingInt(
+                                Student::getId
+                        )
+                )
                 .toList();
     }
 
@@ -125,33 +155,51 @@ public class StudentService {
 
         return repository.findAll()
                 .stream()
-                .sorted(Comparator.comparing(Student::getName))
+                .sorted(
+                        Comparator.comparing(
+                                Student::getName
+                        )
+                )
                 .toList();
     }
 
     // EXTENSION 4 - CSV EXPORT
     public void exportToCsv(Path path) {
 
-        List<Student> students = repository.findAll();
+        List<Student> students =
+                repository.findAll();
 
-        StringBuilder csv = new StringBuilder();
+        StringBuilder csv =
+                new StringBuilder();
 
-        csv.append("id,name,email,averageScore\n");
+        csv.append(
+                "id,name,email,course,averageScore\n"
+        );
 
         for (Student student : students) {
 
             csv.append(student.getId()).append(",")
-               .append(student.getName()).append(",")
-               .append(student.getEmail()).append(",")
-               .append(student.getAverageScore()).append("\n");
+                    .append(student.getName()).append(",")
+                    .append(student.getEmail()).append(",")
+                    .append(student.getCourse()).append(",")
+                    .append(student.getAverageScore())
+                    .append("\n");
         }
 
         try {
-            Files.writeString(path, csv.toString());
 
-            logger.info("Student records exported to CSV: " + path);
+            Files.writeString(
+                    path,
+                    csv.toString()
+            );
+
+            logger.info(
+                    "Student records exported to CSV: "
+                            + path
+            );
 
         } catch (IOException ex) {
+
             throw new RuntimeException(
                     "Could not export student data to CSV",
                     ex
@@ -162,28 +210,36 @@ public class StudentService {
     private void validateStudent(Student student) {
 
         if (student.getId() <= 0) {
+
             throw new IllegalArgumentException(
                     "Student ID must be greater than zero."
             );
         }
 
-        if (student.getName() == null ||
-                student.getName().isBlank()) {
+        if (student.getName() == null
+                || student.getName().isBlank()) {
 
             throw new IllegalArgumentException(
                     "Student name cannot be empty."
             );
         }
 
-      if (student.getEmail() == null ||
-        !EMAIL_PATTERN.matcher(student.getEmail()).matches()) {
+        if (student.getCourse() == null
+                || student.getCourse().isBlank()) {
 
-    throw new IllegalArgumentException(
-            "Student email is invalid."
-    );
-}
+            throw new IllegalArgumentException(
+                    "Student course cannot be empty."
+            );
+        }
+
+        if (student.getEmail() == null
+                || !EMAIL_PATTERN
+                        .matcher(student.getEmail())
+                        .matches()) {
+
+            throw new IllegalArgumentException(
+                    "Student email is invalid."
+            );
+        }
     }
 }
-
-
-

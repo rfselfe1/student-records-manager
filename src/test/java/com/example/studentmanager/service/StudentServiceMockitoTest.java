@@ -9,9 +9,10 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
-import static org.mockito.Mockito.verify;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -25,7 +26,12 @@ class StudentServiceMockitoTest {
     void getAllStudents_returnsStudentsFromRepository() {
 
         Student student =
-                new Student(1, "Ada", "ada@example.com");
+                new Student(
+                        1,
+                        "Ada",
+                        "ada@example.com",
+                        "Java"
+                );
 
         when(repository.findAll())
                 .thenReturn(List.of(student));
@@ -39,26 +45,29 @@ class StudentServiceMockitoTest {
         assertEquals(1, result.size());
         assertEquals("Ada", result.get(0).getName());
     }
+
     @Test
-void addStudent_savesStudentToRepository() {
+    void addStudent_savesStudentToRepository() {
 
-    Student student =
-            new Student(1, "Ada", "ada@example.com");
+        Student student =
+                new Student(
+                        1,
+                        "Ada",
+                        "ada@example.com",
+                        "Java"
+                );
 
-    when(repository.findById(1))
-            .thenReturn(java.util.Optional.empty());
+        when(repository.findById(1))
+                .thenReturn(Optional.empty());
 
-    when(repository.findAll())
-            .thenReturn(List.of());
+        when(repository.findAll())
+                .thenReturn(List.of());
 
-    StudentService service =
-            new StudentService(repository);
+        StudentService service =
+                new StudentService(repository);
 
-    service.addStudent(student);
+        service.addStudent(student);
 
-    verify(repository).saveAll(
-            org.mockito.ArgumentMatchers.anyList()
-    );
+        verify(repository).saveAll(anyList());
+    }
 }
-}
-

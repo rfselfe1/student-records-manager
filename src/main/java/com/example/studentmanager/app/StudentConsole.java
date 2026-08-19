@@ -27,80 +27,82 @@ public class StudentConsole {
 
                 switch (choice) {
 
-                    case "1" -> addStudent();
+    case "1" -> addStudent();
 
-                    case "2" ->
-                            service.getAllStudents()
-                                   .forEach(System.out::println);
+    case "2" ->
+            service.getAllStudents()
+                   .forEach(System.out::println);
 
-                    case "3" -> findStudent();
+    case "3" -> findStudent();
 
-                    case "4" -> updateStudent();
+    case "4" -> updateStudent();
 
-                    case "5" -> deleteStudent();
+    case "5" -> deleteStudent();
 
-                    case "6" -> {
-                        System.out.println("Goodbye!");
-                        return;
-                    }
+    case "6" -> searchStudents();
 
-                    case "7" -> searchStudents();
+    case "7" ->
+            service.getStudentsSortedById()
+                   .forEach(System.out::println);
 
-                    case "8" ->
-                            service.getStudentsSortedById()
-                                   .forEach(System.out::println);
+    case "8" ->
+            service.getStudentsSortedByName()
+                   .forEach(System.out::println);
 
-                    case "9" ->
-                            service.getStudentsSortedByName()
-                                   .forEach(System.out::println);
+    case "9" -> addScore();
 
-                    case "10" -> addScore();
+    case "10" -> exportStudents();
 
-                    case "11" -> exportStudents();
+    case "11" -> {
+        System.out.println("Goodbye!");
+        return;
+    }
 
-                    default ->
-                            System.out.println("Invalid menu option.");
-                }
-
+    default ->
+            System.out.println("Invalid menu option.");
+}
             } catch (Exception ex) {
                 System.out.println("Error: " + ex.getMessage());
             }
         }
     }
 
-    private void printMenu() {
+  private void printMenu() {
 
-        System.out.println("\n=== STUDENT RECORDS MANAGER ===");
-        System.out.println("1. Add student");
-        System.out.println("2. List students");
-        System.out.println("3. Find student");
-        System.out.println("4. Update student");
-        System.out.println("5. Delete student");
-        System.out.println("6. Exit");
-        System.out.println("7. Search students");
-        System.out.println("8. Sort students by ID");
-        System.out.println("9. Sort students by name");
-        System.out.println("10. Add score to student");
-        System.out.println("11. Export students to CSV");
-        System.out.print("Choose an option: ");
-    }
-
+    System.out.println("\n=== STUDENT RECORDS MANAGER ===");
+    System.out.println("1. Add student");
+    System.out.println("2. List students");
+    System.out.println("3. Find student");
+    System.out.println("4. Update student");
+    System.out.println("5. Delete student");
+    System.out.println("6. Search students");
+    System.out.println("7. Sort students by ID");
+    System.out.println("8. Sort students by name");
+    System.out.println("9. Add score to student");
+    System.out.println("10. Export students to CSV");
+    System.out.println("11. Exit");
+    System.out.print("Choose an option: ");
+}
     private void addStudent() {
 
         int id = readInt("ID: ");
 
-        System.out.print("Name: ");
-        String name = scanner.nextLine();
+      System.out.print("Name: ");
+String name = scanner.nextLine();
 
-        System.out.print("Email: ");
-        String email = scanner.nextLine();
+System.out.print("Email: ");
+String email = scanner.nextLine();
 
-        service.addStudent(
-                new Student(id, name, email)
-        );
+System.out.print("Course: ");
+String course = scanner.nextLine();
+
+service.addStudent(
+        new Student(id, name, email, course)
+);
 
         System.out.println("Student added.");
     }
+
 
     private void findStudent() {
 
@@ -111,19 +113,22 @@ public class StudentConsole {
 
     private void updateStudent() {
 
-        int id = readInt("ID: ");
+ int id = readInt("ID: ");
 
-        System.out.print("New name: ");
-        String name = scanner.nextLine();
+System.out.print("New name: ");
+String name = scanner.nextLine();
 
-        System.out.print("New email: ");
-        String email = scanner.nextLine();
+System.out.print("New email: ");
+String email = scanner.nextLine();
 
-        service.updateStudent(
-                new Student(id, name, email)
-        );
+System.out.print("New course: ");
+String course = scanner.nextLine();
 
-        System.out.println("Student updated.");
+service.updateStudent(
+        new Student(id, name, email, course)
+);
+
+System.out.println("Student updated.");
     }
 
     private void deleteStudent() {

@@ -9,6 +9,7 @@ public class Student {
     private int id;
     private String name;
     private String email;
+    private String course;
     private List<Integer> scores = new ArrayList<>();
 
     public Student() {
@@ -18,6 +19,18 @@ public class Student {
         this.id = id;
         this.name = name;
         this.email = email;
+    }
+
+    public Student(
+            int id,
+            String name,
+            String email,
+            String course) {
+
+        this.id = id;
+        this.name = name;
+        this.email = email;
+        this.course = course;
     }
 
     public Student(
@@ -56,6 +69,14 @@ public class Student {
         this.email = email;
     }
 
+    public String getCourse() {
+        return course;
+    }
+
+    public void setCourse(String course) {
+        this.course = course;
+    }
+
     public List<Integer> getScores() {
         return scores;
     }
@@ -92,7 +113,8 @@ public class Student {
     public String toString() {
         return id + " | "
                 + name + " | "
-                + email + " | Average: "
+                + email + " | "
+                + course + " | Average: "
                 + getAverageScore();
     }
 }
