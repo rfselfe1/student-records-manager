@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.logging.Logger;
+import java.util.regex.Pattern;
 
 public class StudentService {
 
@@ -22,6 +23,9 @@ public class StudentService {
     public StudentService(StudentRepository repository) {
         this.repository = repository;
     }
+
+    private static final Pattern EMAIL_PATTERN =
+        Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
 
     public List<Student> getAllStudents() {
         return repository.findAll();
@@ -171,12 +175,15 @@ public class StudentService {
             );
         }
 
-        if (student.getEmail() == null ||
-                !student.getEmail().contains("@")) {
+      if (student.getEmail() == null ||
+        !EMAIL_PATTERN.matcher(student.getEmail()).matches()) {
 
-            throw new IllegalArgumentException(
-                    "Student email is invalid."
-            );
-        }
+    throw new IllegalArgumentException(
+            "Student email is invalid."
+    );
+}
     }
 }
+
+
+
